@@ -35,8 +35,7 @@ public class AccountProfileTest {
         urlAssertions = new UrlAssertions(driver);
         accountProfile = new AccountProfile(driver);
         user = UserApiCreate.random();
-        UserApiClient apiClient = new UserApiClient();
-        Response createResponse = apiClient.createUser(user);
+        Response createResponse = UserApiClient.createUser(user);
 
         if (createResponse.statusCode() == 200) {
             accessToken = createResponse.jsonPath().getString("accessToken");

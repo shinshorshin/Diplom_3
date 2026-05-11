@@ -2,7 +2,9 @@ package pageObject;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.EnvConfig;
@@ -68,19 +70,29 @@ public class MainPage {
         driver.findElement(stellaBurgersLogo).click();
     }
 
-    @Step("Нажатие на секцию Булки")
-    public void clickRollsSection() {
-        driver.findElement(rollsSection).click();
-    }
-
-    @Step("Нажатие на секцию Соусы")
-    public void clickSaucesSection() {
-        driver.findElement(saucesSection).click();
-    }
-
-    @Step("Нажатие на секцию Начинки")
-    public void clickToppingsSection() {
-        driver.findElement(toppingSection).click();
+    @Step("Нажатие на секцию {sectionName}")
+    public void clickSection(String sectionName) {
+        By sectionLocator;
+        switch (sectionName) {
+            case "Соусы":
+                sectionLocator = saucesSection;
+                break;
+            case "Начинки":
+                sectionLocator = toppingSection;
+                break;
+            case "Булки":
+                sectionLocator = rollsSection;
+                break;
+            default:
+                throw new IllegalArgumentException("Неизвестная секция: " + sectionName);
+        }
+        wait.until(ExpectedConditions.presenceOfElementLocated(sectionLocator));
+        driver.findElement(sectionLocator).click();
+        try {
+            Thread.sleep(300);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
     @Step("Проверка активности выбранной секции")
     public String getActiveSectionText() {

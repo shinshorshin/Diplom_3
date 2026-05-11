@@ -23,6 +23,7 @@ public class RegisterTest {
     private UserApiCreate user;
     private String accessToken;
     private UrlAssertions urlAssertions;
+    private AccountProfile accountProfile;
 
     @BeforeEach
     public void setUp() {
@@ -34,9 +35,9 @@ public class RegisterTest {
         loginPage = new LoginPage(driver);
         registerPage = new RegisterPage(driver);
         urlAssertions = new UrlAssertions(driver);
+        accountProfile = new AccountProfile(driver);
         user = UserApiCreate.random();
-        UserApiClient apiClient = new UserApiClient();
-        Response createResponse = apiClient.createUser(user);
+        Response createResponse = UserApiClient.createUser(user);
 
         if (createResponse.statusCode() == 200) {
             accessToken = createResponse.jsonPath().getString("accessToken");
@@ -57,16 +58,22 @@ public class RegisterTest {
 
     @Test
     @DisplayName("Регистрация пользователя через ссылку Регистрации на странице логина")
-    public void RegisterTest() {
+    public void registerTest() {
         mainPage.open();
         mainPage.clickPersonalHeadAccount();
         loginPage.clickRegisterLink();
         registerPage.enterNameField();
-        registerPage.enterEmailField();
-        registerPage.enterPasswordField();
+        registerPage.enterEmailField("test_" + System.currentTimeMillis() + "@yandex.ru");
+        registerPage.enterPasswordField("q8qb0x6&");
         registerPage.clickRegisterButton();
 
         urlAssertions.verifyCurrentUrl(LOGIN_URL);
+
+        loginPage.enterEmailField(registerPage.getLastUsedEmail());
+        loginPage.enterPasswordField(registerPage.getLastUsedPassword());
+        loginPage.clickButtonEnter();
+        mainPage.clickPersonalHeadAccount();
+        accountProfile.isDisplayedExitButton();
     }
 
     @Test
@@ -76,7 +83,7 @@ public class RegisterTest {
         mainPage.clickPersonalHeadAccount();
         loginPage.clickRegisterLink();
         registerPage.enterNameField();
-        registerPage.enterEmailField();
+        registerPage.enterEmailField("test_" + System.currentTimeMillis() + "@yandex.ru");
         registerPage.enterWrongPasswordField();
         registerPage.clickRegisterButton();
         registerPage.assertWrongPassword();

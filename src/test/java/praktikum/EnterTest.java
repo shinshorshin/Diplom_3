@@ -29,6 +29,7 @@ public class EnterTest {
     private String accessToken;
     private ForgotPassword forgotPassword;
     private UrlAssertions urlAssertions;
+    private AccountProfile accountProfile;
 
     @BeforeEach
     public void setUp() {
@@ -43,8 +44,8 @@ public class EnterTest {
         urlAssertions = new UrlAssertions(driver);
         wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         user = UserApiCreate.random();
-        UserApiClient apiClient = new UserApiClient();
-        Response createResponse = apiClient.createUser(user);
+        accountProfile = new AccountProfile(driver);
+        Response createResponse = UserApiClient.createUser(user);
 
         if (createResponse.statusCode() == 200) {
             accessToken = createResponse.jsonPath().getString("accessToken");
@@ -74,6 +75,8 @@ public class EnterTest {
 
         wait.until(ExpectedConditions.urlToBe(BASE_URL));
         assert Objects.equals(driver.getCurrentUrl(), BASE_URL);
+        mainPage.clickPersonalHeadAccount();
+        accountProfile.isDisplayedExitButton();
     }
 
     @Test
@@ -86,6 +89,9 @@ public class EnterTest {
         loginPage.clickButtonEnter();
 
         urlAssertions.verifyCurrentUrl(BASE_URL);
+
+        mainPage.clickPersonalHeadAccount();
+        accountProfile.isDisplayedExitButton();
     }
 
     @Test
@@ -100,6 +106,9 @@ public class EnterTest {
         loginPage.clickButtonEnter();
 
         urlAssertions.verifyCurrentUrl(BASE_URL);
+
+        mainPage.clickPersonalHeadAccount();
+        accountProfile.isDisplayedExitButton();
     }
 
     @Test
@@ -114,5 +123,8 @@ public class EnterTest {
         loginPage.clickButtonEnter();
 
         urlAssertions.verifyCurrentUrl(BASE_URL);
+
+        mainPage.clickPersonalHeadAccount();
+        accountProfile.isDisplayedExitButton();
     }
 }

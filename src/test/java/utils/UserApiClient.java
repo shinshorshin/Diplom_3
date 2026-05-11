@@ -7,7 +7,7 @@ import pageObject.UserApiCreate;
 
 public class UserApiClient {
 
-    public UserApiClient() {
+    static {
         RestAssured.baseURI = EnvConfig.BASE_URL;
     }
 

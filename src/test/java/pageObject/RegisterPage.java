@@ -23,6 +23,10 @@ public class RegisterPage {
     protected final By wrongPassword = By.xpath("//*[text()='Некорректный пароль']");
     // кнопка Войти на странице логина
     protected final By linkEnter = By.xpath("//a[text()='Войти']");
+    // Поле Email для проверки входа пользователем, которого создали через UI
+    private String lastUsedEmail;
+    // Поле Password для проверки входа пользователем, которого создали через UI
+    private String lastUsedPassword;
 
     private final WebDriver driver;
 
@@ -34,13 +38,14 @@ public class RegisterPage {
         driver.findElement(nameField).sendKeys("Sergey");
     }
     @Step("Заполнение поля Email на форме регистрации")
-    public void enterEmailField() {
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
-        driver.findElement(emailField).sendKeys("shorshin_" + timestamp + "@yandex.ru");
+    public void enterEmailField(String email) {
+        this.lastUsedEmail = email;
+        driver.findElement(emailField).sendKeys(email);
     }
     @Step("Заполнение поля пароль на форме регистрации (6 символов)")
-    public void enterPasswordField() {
-        driver.findElement(passwordField).sendKeys("Q*QBx2");
+    public void enterPasswordField(String password) {
+        this.lastUsedPassword = password;
+        driver.findElement(passwordField).sendKeys(password);
     }
     @Step("Нажатие на кнопку Зарегистрироваться на форме регистрации")
     public void clickRegisterButton() {
@@ -59,5 +64,13 @@ public class RegisterPage {
     @Step("Нажатие на кнопку Войти на форме регистрации")
     public void clickLinkButton() {
         driver.findElement(linkEnter).click();
+    }
+
+    public String getLastUsedEmail() {
+        return lastUsedEmail;
+    }
+
+    public String getLastUsedPassword() {
+        return lastUsedPassword;
     }
 }
